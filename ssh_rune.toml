@@ -1,0 +1,116 @@
+# ssh_rune 설정
+#
+# 프로그램은 이 파일을 다음 순서로 찾는다:
+#   환경 변수 SSH_RUNE_CONFIG → 현재 디렉터리 → 실행 파일 디렉터리와 그 상위 디렉터리
+# [[scripts]] 의 file 은 이 파일 옆의 scripts/ 디렉터리에서 읽는다.
+
+# 화면 (선택)
+#   theme : "system" (운영체제 설정을 따른다, 기본) | "dark" | "light"
+#           화면 머리글의 Theme 버튼으로도 바꿀 수 있다 (Reload config 를 누르면 이 값으로 돌아간다)
+[ui]
+theme = "dark"
+
+# 호스트에 값이 없을 때 쓰는 기본값 (모두 선택)
+[defaults]
+user = "manager"
+# identity = "~/.ssh/id_rsa"
+timeout = 10              # 연결 제한 시간(초)
+
+# 접속할 호스트. name 은 목록에 보이는 이름이며 겹치면 안 된다.
+#   host        : 주소 또는 ~/.ssh/config 별칭 (필수)
+#   port        : SSH 포트 (없으면 ssh 설정 / 22)
+#   user        : 계정 (없으면 defaults.user) - 화면에서 바꿀 수 있다
+#   identity    : 개인 키 파일 (없으면 defaults.identity)
+#   description : 목록에 함께 보이는 설명
+[[hosts]]
+name = "AGSDEV01-40"
+host = "10.226.22.40"
+description = "AGSDEV01 server"
+
+[[hosts]]
+name = "agsstate-41"
+host = "10.226.22.41"
+description = "server from the port_chk run config"
+
+[[hosts]]
+name = "AVA-A01-32"
+host = "10.226.22.32"
+description = "AVA-A01 server"
+
+# [[hosts]]
+# name = "web-01"
+# host = "203.0.113.10"
+# port = 2222
+# user = "deploy"
+# identity = "~/.ssh/web01_ed25519"
+# description = "web server"
+
+# 실행할 스크립트. label 은 목록에 보이는 이름이며 겹치면 안 된다.
+#   file        : scripts/ 안의 파일 이름. 첫 줄 #! 의 인터프리터로 실행한다 (없으면 sh)
+#   description : 목록에 함께 보이는 설명
+[[scripts]]
+label = "System info"
+file = "sysinfo.sh"
+description = "hostname, OS, kernel, uptime, CPU, memory"
+
+[[scripts]]
+label = "Disk usage"
+file = "disk.sh"
+description = "usage per filesystem (tmpfs excluded)"
+
+[[scripts]]
+label = "Listening ports"
+file = "listen_ports.sh"
+description = "TCP ports in LISTEN state and their processes"
+
+[[scripts]]
+label = "Top CPU processes"
+file = "top_processes.sh"
+description = "15 processes using the most CPU"
+
+[[scripts]]
+label = "Docker containers"
+file = "docker_ps.sh"
+description = "running containers and port mappings"
+
+[[scripts]]
+label = "DB Cluster state"
+file = "cluster_status.sh"
+description = "DB Cluster state"
+
+[[scripts]]
+label = "DSL"
+file = "dsl.sh"
+description = "DB Cluster state"
+
+# 자주 쓰는 명령. 결과 오른쪽 목록에 title 이 보이고, 누르면 command 가 명령 입력칸에 채워진다
+# (실행은 Run / Enter). title 은 겹치면 안 된다.
+#   title   : 목록에 보이는 제목
+#   command : 입력칸에 채울 명령
+[[commands]]
+title = "validate yaml"
+command = "/service/swarm/ags/admin/validate_yml.sh docker-ags.yml qa"
+
+[[commands]]
+title = "Memory"
+command = "free -h"
+
+[[commands]]
+title = "Disk usage"
+command = "df -h"
+
+[[commands]]
+title = "Uptime / load"
+command = "uptime"
+
+[[commands]]
+title = "Listening TCP ports"
+command = "ss -tlnp"
+
+[[commands]]
+title = "Top memory processes"
+command = "ps aux --sort=-%mem | head -n 15"
+
+[[commands]]
+title = "Recent syslog"
+command = "tail -n 50 /var/log/messages"

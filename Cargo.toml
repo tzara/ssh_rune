@@ -1,0 +1,35 @@
+[package]
+name = "ssh_rune"
+version = "0.1.0"
+edition = "2024"
+description = "Run commands and configured shell scripts on SSH hosts from a GUI (Rune)"
+
+[dependencies]
+getrandom = "0.3"
+serde = { version = "1", features = ["derive"] }
+toml = "1"
+# Rune 은 dev 브랜치의 rev 를 고정해 쓴다. 올릴 때는 아래 [patch.crates-io] 도 같은 rev 로 함께 바꾼다.
+rune = { git = "https://github.com/anomalyco/rune", rev = "db60aabee07a81cf388500394b7ba930c1611ea2", features = ["native-file-dialog"] }
+rune-kit = { git = "https://github.com/anomalyco/rune", rev = "db60aabee07a81cf388500394b7ba930c1611ea2", default-features = false }
+
+# 실행 파일 아이콘(assets/icon.ico)을 Windows 리소스로 넣는다 (build.rs)
+[target.'cfg(windows)'.build-dependencies]
+winresource = "0.1"
+
+# 디버그 빌드: 의존성(Rune 등)의 디버그 정보는 만들지 않는다. 링크 때 PDB 를 쓰는 시간과 exe 크기가 준다.
+# 우리 코드의 디버그 정보는 그대로라 디버거·백트레이스는 우리 코드에서 줄 번호가 나온다.
+[profile.dev.package."*"]
+debug = false
+
+# Rune 이 쓰는 패치. Cargo 는 의존성의 [patch] 를 물려받지 않으므로 이 크레이트(워크스페이스 루트)에
+# 같은 rev 로 둔다. 목록은 Rune 루트 Cargo.toml 의 [patch.crates-io] 와 같다.
+[patch.crates-io]
+winit = { git = "https://github.com/anomalyco/rune", rev = "db60aabee07a81cf388500394b7ba930c1611ea2" }
+sctk-adwaita = { git = "https://github.com/anomalyco/rune", rev = "db60aabee07a81cf388500394b7ba930c1611ea2" }
+parley_engine = { git = "https://github.com/anomalyco/rune", rev = "db60aabee07a81cf388500394b7ba930c1611ea2" }
+wgpu-hal = { git = "https://github.com/anomalyco/rune", rev = "db60aabee07a81cf388500394b7ba930c1611ea2" }
+naga = { git = "https://github.com/anomalyco/rune", rev = "db60aabee07a81cf388500394b7ba930c1611ea2" }
+accesskit_windows = { git = "https://github.com/anomalyco/rune", rev = "db60aabee07a81cf388500394b7ba930c1611ea2" }
+accesskit_macos = { git = "https://github.com/anomalyco/rune", rev = "db60aabee07a81cf388500394b7ba930c1611ea2" }
+accesskit_atspi_common = { git = "https://github.com/anomalyco/rune", rev = "db60aabee07a81cf388500394b7ba930c1611ea2" }
+accesskit_unix = { git = "https://github.com/anomalyco/rune", rev = "db60aabee07a81cf388500394b7ba930c1611ea2" }
