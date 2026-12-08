@@ -12,7 +12,7 @@ theme = "dark"
 
 # 호스트에 값이 없을 때 쓰는 기본값 (모두 선택)
 [defaults]
-user = "manager"
+user = "user01"
 # identity = "~/.ssh/id_rsa"
 timeout = 10              # 연결 제한 시간(초)
 
@@ -23,19 +23,14 @@ timeout = 10              # 연결 제한 시간(초)
 #   identity    : 개인 키 파일 (없으면 defaults.identity)
 #   description : 목록에 함께 보이는 설명
 [[hosts]]
-name = "AGSDEV01-40"
-host = "10.226.22.40"
-description = "AGSDEV01 server"
+name = "host0"
+host = "10.0.0.1"
+description = "host0 VM"
 
 [[hosts]]
 name = "agsstate-41"
-host = "10.226.22.41"
-description = "server from the port_chk run config"
-
-[[hosts]]
-name = "AVA-A01-32"
-host = "10.226.22.32"
-description = "AVA-A01 server"
+host = "10.0.0.2"
+description = "HOST 2"
 
 # [[hosts]]
 # name = "web-01"
@@ -78,18 +73,13 @@ label = "DB Cluster state"
 file = "cluster_status.sh"
 description = "DB Cluster state"
 
-[[scripts]]
-label = "DSL"
-file = "dsl.sh"
-description = "DB Cluster state"
-
 # 자주 쓰는 명령. 결과 오른쪽 목록에 title 이 보이고, 누르면 command 가 명령 입력칸에 채워진다
 # (실행은 Run / Enter). title 은 겹치면 안 된다.
 #   title   : 목록에 보이는 제목
 #   command : 입력칸에 채울 명령
 [[commands]]
 title = "validate yaml"
-command = "/service/swarm/ags/admin/validate_yml.sh docker-ags.yml qa"
+command = "/service/admin/validate_yml.sh docker-ags.yml qa"
 
 [[commands]]
 title = "Memory"
